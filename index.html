@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Web Toolkit">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' fill='%23a855f7' text-anchor='middle'%3E🛠️%3C/text%3E%3C/svg%3E">
+<title>Smart Web Toolkit</title>
+<style>
+/* ============================================================
+   DESIGN TOKENS (Sleek Purple Theme)
+   ============================================================ */
+:root{
+  --bg:#0f172a; --surface:#1e293b; --surface-2:#334155; --text:#f8fafc; --text-2:#cbd5e1; --muted:#94a3b8; --border:#334155; --border-2:#475569;
+  --primary:#a855f7; --primary-hover:#9333ea; --primary-soft:#3b0764;
+  --red:#fb7185; --red-bg:#4c0519; --red-solid:#e11d48;
+  --green:#34d399; --green-bg:#064e3b;
+  --radius:16px; --shadow-sm:0 1px 3px rgba(0,0,0,.3); --shadow:0 4px 6px -1px rgba(0,0,0,.3);
+}
+[data-theme="light"]{
+  --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9; --text:#0f172a; --text-2:#334155; --muted:#64748b; --border:#e2e8f0; --border-2:#cbd5e1;
+  --primary:#9333ea; --primary-hover:#7e22ce; --primary-soft:#f3e8ff;
+  --red:#e11d48; --red-bg:#ffe4e6; --red-solid:#e11d48;
+  --green:#059669; --green-bg:#d1fae5;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05); --shadow:0 4px 6px -1px rgba(15,23,42,.05);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; min-height:100dvh; overscroll-behavior-y:none; transition:background .3s,color .3s; padding-bottom: 75px;}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+h1,h2,h3,p{margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.app{max-width:680px; margin:0 auto; padding:0 16px calc(24px + env(safe-area-inset-bottom));}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:30; display:flex;align-items:center;justify-content:space-between;gap:10px; padding:calc(12px + env(safe-area-inset-top)) 0 12px; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid transparent;}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{width:40px;height:40px;border-radius:12px; background:linear-gradient(135deg, var(--primary), #c084fc);color:#fff; display:grid;place-items:center;font-size:22px; box-shadow:0 4px 12px -4px var(--primary);}
+.brand h1{font-size:18px;font-weight:900; letter-spacing:-.02em;}
+.top-actions{display:flex;gap:8px;}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border); background:var(--surface);color:var(--text);cursor:pointer; display:grid;place-items:center;font-size:18px; box-shadow:var(--shadow-sm);}
+
+/* Bottom Nav */
+.bottom-nav {position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 12px rgba(0,0,0,0.05);}
+.nav-item {display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; background: none; border: none; cursor: pointer; padding: 6px 12px; border-radius: 12px; transition: all .2s;}
+.nav-item.active { color: var(--primary); background: var(--primary-soft); }
+.nav-item .ico { font-size: 22px; }
+
+/* Shared UI */
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow-sm); margin-bottom:16px;}
+.section-title{font-size:15px; font-weight:850; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:46px;padding:0 18px;border-radius:12px; border:1px solid var(--border);background:var(--surface);color:var(--text); font-size:15px;font-weight:750;cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .1s;}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px -4px var(--primary);}
+.btn-red{background:var(--red-solid);border-color:var(--red-solid);color:#fff;}
+.btn-block{width:100%;}
+.field{display:flex;flex-direction:column;gap:8px; margin-bottom:16px;}
+.field label{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted); letter-spacing:.05em;}
+.field textarea,.field input{width:100%;border:1px solid var(--border);border-radius:12px; background:var(--surface-2);padding:14px;font-size:16px; outline:0;}
+.field textarea:focus,.field input:focus{border-color:var(--primary);}
+
+/* Tool 1: Cleaner */
+.url-box {background:var(--surface-2); border:1px dashed var(--border-2); border-radius:12px; padding:16px; word-break:break-all; font-family:monospace; font-size:14px; line-height:1.5;}
+.url-box.clean {border-color:var(--green); background:var(--green-bg); color:var(--green);}
+
+/* Tool 2: Reader */
+.reader-controls {display:flex; gap:10px; justify-content:center; margin-top:16px;}
+.reader-controls .btn {width:60px; height:60px; border-radius:50%; font-size:24px; padding:0;}
+.reader-controls .btn.play {background:var(--primary); color:#fff; border:none;}
+
+/* Tool 3: Saved */
+.saved-item {background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px;}
+.saved-title {font-weight:800; font-size:16px; margin-bottom:4px;}
+.saved-url {font-size:13px; color:var(--primary); word-break:break-all; text-decoration:none; display:block; margin-bottom:8px;}
+.saved-text {font-size:14px; color:var(--text-2); line-height:1.5;}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); z-index:200; background:#f8fafc;color:#0f172a; padding:14px 20px;border-radius:14px; font-size:14.5px;font-weight:800; opacity:0;pointer-events:none; transition:opacity .25s,transform .25s; box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🛠️</div>
+      <div>
+        <h1>Web Toolkit</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TOOL 1: URL CLEANER -->
+    <section id="view-cleaner" class="view">
+      <h2 class="section-title">🧹 Smart Link Cleaner</h2>
+      <p class="muted small" style="margin-bottom:16px;">Copy a link from Safari, then tap the button below to remove tracking codes.</p>
+      
+      <button class="btn btn-primary btn-block" onclick="readClipboard()">📋 Paste & Clean from Clipboard</button>
+      
+      <div class="field" style="margin-top:20px;">
+        <label>Original URL</label>
+        <textarea id="url-input" rows="2" placeholder="Paste link here..." oninput="cleanUrl()"></textarea>
+      </div>
+      
+      <div class="field">
+        <label>Cleaned URL (Ready to share)</label>
+        <div class="url-box clean" id="url-output">Waiting for link...</div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-block" onclick="copyCleanUrl()">📋 Copy Clean Link</button>
+        <button class="btn btn-block" onclick="saveCleanUrl()">💾 Save</button>
+      </div>
+    </section>
+
+    <!-- TOOL 2: TEXT READER -->
+    <section id="view-reader" class="view" hidden>
+      <h2 class="section-title">🗣️ Text to Speech</h2>
+      <p class="muted small" style="margin-bottom:16px;">Paste any article or text, and let Safari read it out loud for you.</p>
+      
+      <div class="field">
+        <textarea id="reader-input" rows="6" placeholder="Paste article text here..."></textarea>
+      </div>
+
+      <div class="reader-controls">
+        <button class="btn" onclick="stopSpeech()">⏹</button>
+        <button class="btn play" onclick="playSpeech()">▶️</button>
+      </div>
+    </section>
+
+    <!-- TOOL 3: SAVED ITEMS -->
+    <section id="view-saved" class="view" hidden>
+      <h2 class="section-title">💾 Saved Items</h2>
+      <div id="saved-container"></div>
+    </section>
+  </main>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-cleaner" onclick="switchView('cleaner')"><span class="ico">🧹</span><span>Cleaner</span></button>
+  <button class="nav-item" id="nav-reader" onclick="switchView('reader')"><span class="ico">🗣️</span><span>Reader</span></button>
+  <button class="nav-item" id="nav-saved" onclick="switchView('saved')"><span class="ico">💾</span><span>Saved</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = (sel) => document.querySelector(sel);
+const nowISO = () => new Date().toISOString();
+const uid = () => Math.random().toString(36).slice(2, 9);
+const STORAGE_KEY = "web-toolkit-v1";
+
+let savedItems = [];
+let speechSynth = window.speechSynthesis;
+let currentUtterance = null;
+
+/* ---------------------------------------------------------------- INIT & NAV */
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) savedItems = JSON.parse(raw);
+  } catch (e) {}
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(savedItems));
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.hidden = true);
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  
+  $("#view-" + viewName).hidden = false;
+  $("#nav-" + viewName).classList.add('active');
+  
+  if (viewName === 'saved') renderSaved();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ---------------------------------------------------------------- TOOL 1: CLEANER */
+async function readClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    $("#url-input").value = text;
+    cleanUrl();
+  } catch (err) {
+    toast("Please allow clipboard access or paste manually.");
+  }
+}
+
+function cleanUrl() {
+  let url = $("#url-input").value.trim();
+  if (!url) { $("#url-output").textContent = "Waiting for link..."; return; }
+  
+  try {
+    // Check if it's a valid URL
+    if (!url.startsWith('http')) url = 'https://' + url;
+    const urlObj = new URL(url);
+    
+    // List of tracking parameters to remove
+    const trackers = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'ref', 'source', 'igshid', 'si'];
+    
+    trackers.forEach(param => urlObj.searchParams.delete(param));
+    
+    const clean = urlObj.toString();
+    $("#url-output").textContent = clean;
+  } catch (e) {
+    $("#url-output").textContent = "Invalid URL format";
+  }
+}
+
+function copyCleanUrl() {
+  const text = $("#url-output").textContent;
+  if (text === "Waiting for link..." || text === "Invalid URL format") { toast("No valid link to copy"); return; }
+  navigator.clipboard.writeText(text).then(() => toast("Copied clean link 📋"));
+}
+
+function saveCleanUrl() {
+  const text = $("#url-output").textContent;
+  if (text === "Waiting for link..." || text === "Invalid URL format") { toast("No valid link to save"); return; }
+  
+  savedItems.unshift({ id: uid(), type: 'url', content: text, date: nowISO() });
+  save();
+  toast("Link saved 💾");
+}
+
+/* ---------------------------------------------------------------- TOOL 2: READER */
+function playSpeech() {
+  const text = $("#reader-input").value.trim();
+  if (!text) { toast("Please paste some text first."); return; }
+  
+  if (speechSynth.speaking) {
+    speechSynth.resume();
+    return;
+  }
+
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.rate = 1.0;
+  
+  // Try to use a better voice if available
+  const voices = speechSynth.getVoices();
+  const preferredVoice = voices.find(v => v.lang.includes('en-US') && v.name.includes('Samantha')) || voices.find(v => v.lang.includes('en-US'));
+  if (preferredVoice) currentUtterance.voice = preferredVoice;
+
+  currentUtterance.onend = () => { toast("Finished reading."); };
+  speechSynth.speak(currentUtterance);
+  toast("Reading started... 🗣️");
+}
+
+function stopSpeech() {
+  speechSynth.cancel();
+  toast("Stopped.");
+}
+
+/* ---------------------------------------------------------------- TOOL 3: SAVED */
+function renderSaved() {
+  const container = $("#saved-container");
+  if (!savedItems.length) {
+    container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--muted); font-weight:700;">Nothing saved yet.</div>`;
+    return;
+  }
+
+  container.innerHTML = savedItems.map(item => {
+    const d = new Date(item.date).toLocaleDateString();
+    if (item.type === 'url') {
+      return `
+        <div class="saved-item">
+          <div class="saved-title">🔗 Link Saved <span style="font-size:12px;color:var(--muted);float:right;">${d}</span></div>
+          <a href="${item.content}" target="_blank" class="saved-url">${item.content}</a>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" style="min-height:32px; padding:0 12px; font-size:12px;" onclick="navigator.clipboard.writeText('${item.content}');toast('Copied!')">Copy</button>
+            <button class="btn btn-red" style="min-height:32px; padding:0 12px; font-size:12px;" onclick="deleteSaved('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="saved-item">
+          <div class="saved-title">📝 Text Saved <span style="font-size:12px;color:var(--muted);float:right;">${d}</span></div>
+          <div class="saved-text">${item.content.substring(0, 100)}...</div>
+          <button class="btn btn-red" style="min-height:32px; padding:0 12px; font-size:12px; margin-top:8px;" onclick="deleteSaved('${item.id}')">Delete</button>
+        </div>
+      `;
+    }
+  }).join("");
+}
+
+function deleteSaved(id) {
+  if(confirm("Delete this item?")) {
+    savedItems = savedItems.filter(i => i.id !== id);
+    save(); renderSaved();
+  }
+}
+
+/* ---------------------------------------------------------------- INTEGRATION: SHORTCUTS */
+// This runs when the app opens via a Shortcut link (e.g. ?text=Hello)
+function checkShortcuts() {
+  const params = new URLSearchParams(window.location.search);
+  
+  if (params.has('url')) {
+    const url = decodeURIComponent(params.get('url'));
+    $("#url-input").value = url;
+    cleanUrl();
+    switchView('cleaner');
+    toast("Link received from Shortcuts!");
+  }
+  
+  if (params.has('text')) {
+    const text = decodeURIComponent(params.get('text'));
+    $("#reader-input").value = text;
+    switchView('reader');
+    toast("Text received from Shortcuts!");
+  }
+}
+
+/* ---------------------------------------------------------------- UTILS */
+function toast(message) { 
+  const el = $("#toast"); el.textContent = message; el.hidden = false; 
+  requestAnimationFrame(() => el.classList.add("show")); 
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.hidden = true, 250); }, 2500); 
+}
+
+function applyTheme(theme) { 
+  document.documentElement.dataset.theme = theme; 
+  $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙"; 
+  localStorage.setItem(STORAGE_KEY + ".theme", theme);
+}
+$("#themeBtn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+/* ---------------------------------------------------------------- BOOT */
+let storedTheme = localStorage.getItem(STORAGE_KEY + ".theme");
+applyTheme(storedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+load();
+switchView('cleaner');
+checkShortcuts(); // Check if opened via Shortcut
+</script>
+</body>
+</html>
